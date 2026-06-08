@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firmeza Record – Beats & Letras</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rg:#C8956C;--rg2:#E8B89A;--rg3:#A0704E;
+  --rg-pale:rgba(200,149,108,0.12);--rg-glow:rgba(200,149,108,0.28);
+  --black:#080808;--dark:#111;--dark2:#1A1A1A;
+  --glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+  --glass-border:rgba(200,149,108,0.2);--glass-border2:rgba(200,149,108,0.38);
+  --white:#fff;--gray:rgba(255,255,255,0.5);--gray2:rgba(255,255,255,0.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* BG ORBS */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.o1{width:600px;height:600px;background:radial-gradient(circle,rgba(200,149,108,0.18),transparent);top:-200px;right:-150px}
+.o2{width:400px;height:400px;background:radial-gradient(circle,rgba(160,112,78,0.12),transparent);bottom:5%;left:-100px}
+.o3{width:350px;height:350px;background:radial-gradient(circle,rgba(232,184,154,0.08),transparent);top:45%;left:40%}
+
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 1.5rem}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,8,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.nav-inner{max-width:960px;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.logo-wrap{display:flex;align-items:center;gap:0}
+.logo-img{height:48px;width:auto;display:block;filter:drop-shadow(0 0 8px rgba(200,149,108,0.4))}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:12px;color:var(--gray);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--rg2)}
+.btn-nav{background:linear-gradient(135deg,var(--rg),var(--rg2));color:var(--black);border:none;padding:8px 20px;border-radius:100px;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:opacity .2s,transform .15s}
+.btn-nav:hover{opacity:.85;transform:translateY(-1px)}
+
+/* HERO */
+.hero{padding:6rem 0 4rem;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--rg);display:block;margin-bottom:1.5rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,100px);font-weight:600;line-height:1;background:linear-gradient(135deg,var(--rg2) 0%,var(--rg) 50%,var(--rg3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;margin-bottom:.25rem}
+.hero-sub{font-size:11px;letter-spacing:8px;text-transform:uppercase;color:var(--gray2);margin-bottom:2rem}
+.hero p{font-size:15px;color:var(--gray);max-width:460px;margin:0 auto 2.5rem;line-height:1.75;font-weight:300}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--rg),var(--rg2));color:var(--black);border:none;padding:13px 32px;border-radius:100px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:transform .15s,opacity .2s;box-shadow:0 4px 30px var(--rg-glow)}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-secondary{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);color:var(--rg2);padding:13px 32px;border-radius:100px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-secondary:hover{background:var(--glass2);border-color:var(--glass-border2)}
+
+/* STATS */
+.stats{display:flex;gap:1px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;margin:3rem 0;backdrop-filter:blur(16px)}
+.stat{flex:1;background:var(--glass);padding:1.25rem 1rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.stat-label{font-size:10px;color:var(--gray2);letter-spacing:2px;text-transform:uppercase;display:block;margin-top:2px}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--glass-border),transparent);margin:1rem 0}
+
+/* SECTIONS */
+.section{padding:3rem 0}
+.section-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rg);display:block;margin-bottom:.5rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--white);margin-bottom:2rem}
+.section-title em{font-style:italic;background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* BEATS */
+.beats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.beat-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:1.25rem;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+.beat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--rg2),transparent)}
+.beat-card:hover{transform:translateY(-4px);border-color:var(--glass-border2)}
+.beat-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rg);margin-bottom:.5rem;display:block}
+.beat-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--white);margin-bottom:.2rem}
+.beat-meta{font-size:12px;color:var(--gray2);margin-bottom:1rem}
+.beat-waveform{height:38px;background:rgba(200,149,108,0.06);border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;padding:0 8px;gap:2px;border:1px solid rgba(200,149,108,0.1)}
+.wave-bar{flex:1;border-radius:2px;background:linear-gradient(to top,var(--rg),var(--rg2));opacity:.5}
+.beat-footer{display:flex;align-items:center;justify-content:space-between}
+.beat-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+.price-val{background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.beat-price span{font-size:11px;color:var(--gray2);font-family:'DM Sans',sans-serif;font-weight:300}
+.btn-play{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--rg2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;color:var(--black);font-size:11px;box-shadow:0 0 16px var(--rg-glow)}
+.btn-play:hover{transform:scale(1.1)}
+
+/* LYRICS */
+.lyrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.lyric-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;transition:transform .2s,border-color .2s;position:relative}
+.lyric-card:hover{transform:translateY(-4px);border-color:var(--glass-border2)}
+.quote-mark{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1;background:linear-gradient(135deg,var(--rg),transparent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:absolute;top:4px;left:14px;pointer-events:none}
+.lyric-preview{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--gray);line-height:1.65;margin-bottom:1rem;padding-top:1rem;position:relative;z-index:1}
+.lyric-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.badge{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:100px;background:rgba(200,149,108,0.1);color:var(--rg2);border:1px solid var(--glass-border)}
+.badge.hot{background:rgba(200,149,108,0.2);border-color:var(--rg);color:var(--rg2)}
+.lyric-footer{display:flex;align-items:center;justify-content:space-between}
+.lyric-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn-ghost{font-size:11px;color:var(--rg2);background:transparent;border:1px solid var(--glass-border);padding:7px 18px;border-radius:100px;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.5px;transition:background .15s,border-color .2s}
+.btn-ghost:hover{background:var(--rg-pale);border-color:var(--glass-border2)}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+.step{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem 1.25rem;text-align:center}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;background:linear-gradient(135deg,var(--rg2),var(--rg3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:.5rem}
+.step h3{font-size:14px;font-weight:500;color:var(--white);margin-bottom:.4rem}
+.step p{font-size:12px;color:var(--gray2);line-height:1.55}
+
+/* CONTACT */
+.contact-box{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:2rem;margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.contact-item{padding:1rem;background:rgba(200,149,108,0.05);border:1px solid rgba(200,149,108,0.12);border-radius:12px;text-align:center}
+.contact-icon{font-size:24px;margin-bottom:.5rem;display:block}
+.contact-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rg);display:block;margin-bottom:.25rem}
+.contact-val{font-size:13px;color:var(--gray);font-weight:300}
+
+/* CTA */
+.cta-banner{border:1px solid var(--glass-border);border-radius:20px;padding:3.5rem 2rem;text-align:center;margin:3rem 0;background:linear-gradient(135deg,rgba(200,149,108,0.07),rgba(160,112,78,0.05));backdrop-filter:blur(20px);position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--rg2),transparent)}
+.cta-banner h2{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--white);margin-bottom:.75rem}
+.cta-banner h2 em{font-style:italic;background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cta-banner p{font-size:14px;color:var(--gray);margin-bottom:2rem;font-weight:300}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--glass-border);padding:2rem 0;margin-top:1rem;background:rgba(0,0,0,0.4)}
+.footer-inner{max-width:960px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{display:flex;align-items:center;gap:8px}
+.footer-f{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;background:linear-gradient(135deg,var(--rg2),var(--rg));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-name{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:.5px}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Firmeza Record" class="logo-img">
+    </div>
+    <div class="nav-links">
+      <a href="#beats">Beats</a>
+      <a href="#letras">Letras</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto"><button class="btn-nav">Contacto</button></a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">✦ Beats · Letras · Producción · Puerto Rico</span>
+    <div class="hero-title">FIRMEZA</div>
+    <div class="hero-sub">— Record —</div>
+    <p>Beats originales y letras listas para grabar. Arte urbano sin límites, con calidad de estudio.</p>
+    <div class="hero-btns">
+      <a href="#beats"><button class="btn-primary">Explorar Beats</button></a>
+      <a href="#letras"><button class="btn-secondary">Ver Letras</button></a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><span class="stat-num">48+</span><span class="stat-label">Beats</span></div>
+    <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Letras</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Géneros</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Original</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BEATS -->
+  <section class="section" id="beats">
+    <span class="section-eyebrow">Producción</span>
+    <h2 class="section-title">Mis <em>Beats</em></h2>
+    <div class="beats-grid">
+      <div class="beat-card">
+        <span class="beat-tag">Trap · 140 BPM</span>
+        <div class="beat-name">Madrugada</div>
+        <div class="beat-meta">Fa menor · 3:24</div>
+        <div class="beat-waveform" id="w1"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$49</span> <span>/ licencia</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="beat-card">
+        <span class="beat-tag">R&B · 88 BPM</span>
+        <div class="beat-name">Marea</div>
+        <div class="beat-meta">La menor · 4:02</div>
+        <div class="beat-waveform" id="w2"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$65</span> <span>/ exclusivo</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="beat-card">
+        <span class="beat-tag">Reggaetón · 95 BPM</span>
+        <div class="beat-name">Fuego Lento</div>
+        <div class="beat-meta">Sol mayor · 3:47</div>
+        <div class="beat-waveform" id="w3"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$55</span> <span>/ licencia</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="beat-card">
+        <span class="beat-tag">Drill · 145 BPM</span>
+        <div class="beat-name">Calles Frías</div>
+        <div class="beat-meta">Re menor · 2:58</div>
+        <div class="beat-waveform" id="w4"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$45</span> <span>/ licencia</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="beat-card">
+        <span class="beat-tag">Afrobeats · 102 BPM</span>
+        <div class="beat-name">Isla</div>
+        <div class="beat-meta">Mi mayor · 3:55</div>
+        <div class="beat-waveform" id="w5"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$60</span> <span>/ licencia</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="beat-card">
+        <span class="beat-tag">Trap · 138 BPM</span>
+        <div class="beat-name">Sin Retorno</div>
+        <div class="beat-meta">Si menor · 3:10</div>
+        <div class="beat-waveform" id="w6"></div>
+        <div class="beat-footer">
+          <div class="beat-price"><span class="price-val">$75</span> <span>/ exclusivo</span></div>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LETRAS -->
+  <section class="section" id="letras">
+    <span class="section-eyebrow">Escritura</span>
+    <h2 class="section-title">Mis <em>Letras</em></h2>
+    <div class="lyrics-grid">
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">Llevame al cielo aunque sea por un momento, donde el tiempo no existe y el amor es eterno...</div>
+        <div class="lyric-badges"><span class="badge">Balada</span><span class="badge hot">Exclusiva</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$120</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">En la esquina del barrio donde todo comenzó, me encontré con mis sueños y no los dejé ir...</div>
+        <div class="lyric-badges"><span class="badge">Urbano</span><span class="badge">Trap</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$85</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">Tú y yo bailando bajo la lluvia, sin importar lo que diga el mundo, somos uno...</div>
+        <div class="lyric-badges"><span class="badge">Reggaetón</span><span class="badge hot">Bestseller</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$95</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">Me dicen que pare pero yo sigo, porque la calle me enseñó que el fuerte siempre vive...</div>
+        <div class="lyric-badges"><span class="badge">Drill</span><span class="badge hot">Exclusiva</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$110</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">Dos mundos distintos, una sola historia. Lo que empezó como un sueño hoy es mi gloria...</div>
+        <div class="lyric-badges"><span class="badge">R&B</span><span class="badge">Romántico</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$90</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+      <div class="lyric-card">
+        <div class="quote-mark">"</div>
+        <div class="lyric-preview">La noche me llama y yo no puedo resistir, sé que mañana pagaré pero hoy voy a vivir...</div>
+        <div class="lyric-badges"><span class="badge">Trap</span><span class="badge">Urbano</span></div>
+        <div class="lyric-footer">
+          <div class="lyric-price">$80</div>
+          <button class="btn-ghost">Adquirir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROCESO -->
+  <section class="section" id="proceso">
+    <span class="section-eyebrow">Proceso</span>
+    <h2 class="section-title">¿Cómo <em>funciona</em>?</h2>
+    <div class="steps">
+      <div class="step"><span class="step-num">01</span><h3>Explora</h3><p>Escucha previews y lee extractos de todo el catálogo disponible.</p></div>
+      <div class="step"><span class="step-num">02</span><h3>Elige licencia</h3><p>No exclusiva para uso general o exclusiva con derechos completos.</p></div>
+      <div class="step"><span class="step-num">03</span><h3>Paga seguro</h3><p>PayPal o tarjeta de crédito. Proceso 100% seguro y rápido.</p></div>
+      <div class="step"><span class="step-num">04</span><h3>Crea</h3><p>Descarga tus archivos y empieza a grabar tu próximo hit.</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACTO -->
+  <section class="section" id="contacto">
+    <span class="section-eyebrow">Contacto</span>
+    <h2 class="section-title">Hablemos de <em>música</em></h2>
+    <div class="contact-box">
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <span class="contact-label">Email</span>
+        <span class="contact-val">info@firmezarecord.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <span class="contact-label">Instagram</span>
+        <span class="contact-val">@firmezarecord</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🌐</span>
+        <span class="contact-label">Website</span>
+        <span class="contact-val">firmezarecord.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-label">Ubicación</span>
+        <span class="contact-val">Puerto Rico, USA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2>Tu próximo hit empieza <em>aquí</em></h2>
+    <p>Beats exclusivos y letras listas para grabar. Escríbeme y hagamos historia.</p>
+    <div class="cta-btns">
+      <a href="#beats"><button class="btn-primary">Ver Beats</button></a>
+      <a href="#letras"><button class="btn-secondary">Ver Letras</button></a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Firmeza Record" style="height:36px;width:auto;filter:drop-shadow(0 0 6px rgba(200,149,108,0.35))">
+    </div>
+    <div class="footer-copy">© 2026 · firmezarecord.com · Puerto Rico · Todos los derechos reservados</div>
+  </div>
+</footer>
+
+<script>
+function genWave(id){
+  const c=document.getElementById(id);
+  if(!c)return;
+  for(let i=0;i<30;i++){
+    const b=document.createElement('div');
+    b.className='wave-bar';
+    b.style.height=(5+Math.random()*26)+'px';
+    c.appendChild(b);
+  }
+}
+['w1','w2','w3','w4','w5','w6'].forEach(genWave);
+</script>
+</body>
+</html>
